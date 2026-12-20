@@ -7,80 +7,88 @@ import type {
   Instruction,
   Task,
   AuditLog,
+  CreateHandoverRequest,
+  CreateInstructionRequest,
 } from '../types/api'
 
 const patients: Patient[] = [
   {
-    id: '1',
-    name: 'Patient A',
-    patientId: 'HG-1024',
-    ward: 'Ward 02',
-    bed: 'Bed 04',
-    admissionStatus: 'Active Admission',
+    id: 'patient-001',
+    patientReference: 'HG-1024',
+    fullName: 'Patient A',
+    age: 45,
+    gender: 'Female',
+    bloodGroup: 'O+',
+    allergies: 'None',
+    medicalConditions: 'None',
+    createdAt: '2026-12-18T09:00:00',
   },
   {
-    id: '2',
-    name: 'Patient B',
-    patientId: 'HG-1025',
-    ward: 'Ward 04',
-    bed: 'Bed 02',
-    admissionStatus: 'Active Admission',
+    id: 'patient-002',
+    patientReference: 'HG-1025',
+    fullName: 'Patient B',
+    age: 52,
+    gender: 'Male',
+    bloodGroup: 'B+',
+    allergies: 'None',
+    medicalConditions: 'Hypertension',
+    createdAt: '2026-12-18T10:00:00',
   },
   {
-    id: '3',
-    name: 'Patient C',
-    patientId: 'HG-1026',
-    ward: 'Ward 01',
-    bed: 'Bed 06',
-    admissionStatus: 'Active Admission',
+    id: 'patient-003',
+    patientReference: 'HG-1026',
+    fullName: 'Patient C',
+    age: 35,
+    gender: 'Female',
+    bloodGroup: 'A+',
+    allergies: 'None',
+    medicalConditions: 'None',
+    createdAt: '2026-12-18T11:00:00',
   },
 ]
 
 const handovers: Handover[] = [
   {
     id: 'HO-001',
-    patientId: 'HG-1024',
-    staffId: 'ST-001',
+    admissionId: 'admission-001',
+    admissionReference: 'HG-1024',
+    outgoingStaffId: 1,
+    outgoingStaffName: 'Staff Member 1',
+    incomingStaffId: 2,
+    incomingStaffName: 'Staff Member 2',
+    shiftType: 'Morning',
+    transcript: 'Patient stable. Continue monitoring.',
     status: 'Completed',
     createdAt: '2026-12-18T09:30:00',
+    submittedAt: '2026-12-18T09:45:00',
+    acknowledgedAt: '2026-12-18T10:00:00',
   },
 ]
 
 const instructions: Instruction[] = [
   {
     id: 'INS-001',
-    patientId: 'HG-1024',
+    handoverId: 'HO-001',
     description: 'Verify the handover checklist',
+    sourceText: 'Handover checklist',
+    priority: 'MEDIUM',
     status: 'Pending',
-    assignedTo: 'ST-001',
+    assignedToStaffId: null,
+    assignedToStaffName: null,
+    verifiedByStaffId: null,
+    verifiedByStaffName: null,
+    verifiedAt: null,
+    acknowledgedAt: null,
+    completedAt: null,
+    createdAt: '2026-12-18T09:30:00',
   },
 ]
 
-const tasks: Task[] = [
-  {
-    id: 'TASK-001',
-    description: 'Complete handover documentation',
-    patientId: 'HG-1024',
-    assignedTo: 'ST-001',
-    status: 'In Progress',
-    deadline: '2026-12-19',
-  },
-]
+const tasks: Task[] = []
+const auditLogs: AuditLog[] = []
 
-const auditLogs: AuditLog[] = [
-  {
-    id: 'AUD-001',
-    staffId: 'ST-001',
-    patientId: 'HG-1024',
-    action: 'Patient record accessed',
-    resource: 'Patient Profile',
-    timestamp: '2026-12-18T09:15:00',
-  },
-]
-
-function delay() {
-  return new Promise((resolve) => setTimeout(resolve, 300))
-}
+const delay = () =>
+  new Promise((resolve) => setTimeout(resolve, 200))
 
 export async function mockApiRequest<T>(
   endpoint: string,
@@ -91,8 +99,11 @@ export async function mockApiRequest<T>(
 
   const normalizedMethod = method.toUpperCase()
 
-  // LOGIN
-  if (endpoint === '/api/auth/login' && normalizedMethod === 'POST') {
+  // AUTHENTICATION
+  if (
+    endpoint === '/api/v1/auth/login' &&
+    normalizedMethod === 'POST'
+  ) {
     const credentials = body as LoginRequest
 
     if (!credentials?.email || !credentials?.password) {
@@ -100,134 +111,139 @@ export async function mockApiRequest<T>(
     }
 
     const response: LoginResponse = {
-      token: 'demo-mock-token',
-      user: {
-        id: 'ST-001',
-        name: 'Staff Member 1',
-        email: credentials.email,
-        role: 'STAFF',
-      },
+      accessToken: 'demo-mock-token',
+      tokenType: 'Bearer',
+      staffId: 1,
+      employeeId: 'ST-001',
+      fullName: 'Staff Member 1',
+      email: credentials.email,
+      role: 'STAFF',
     }
 
     return response as T
   }
 
-  // LOGOUT
-  if (endpoint === '/api/auth/logout') {
-    return undefined as T
-  }
-
   // PATIENTS
-  if (endpoint === '/api/patients') {
+  if (endpoint === '/api/v1/patients') {
     return patients as T
   }
 
-  if (endpoint.startsWith('/api/patients/')) {
-    const patientId = decodeURIComponent(
-      endpoint.split('/').pop() || ''
-    )
+  if (endpoint.startsWith('/api/v1/patients/')) {
+    const id = decodeURIComponent(endpoint.split('/').pop() || '')
 
     const patient = patients.find(
-      (item) => item.patientId === patientId || item.id === patientId
+      (item) => item.id === id || item.patientReference === id
     )
 
-    if (!patient) {
-      throw new Error('Patient not found.')
-    }
+    if (!patient) throw new Error('Patient not found.')
 
     return patient as T
   }
 
   // HANDOVERS
-  if (endpoint === '/api/handovers') {
-    if (normalizedMethod === 'POST') {
-      const newHandover = {
-        ...(body as object),
-        id: `HO-${Date.now()}`,
-      } as Handover
+  if (
+    endpoint === '/api/v1/handovers' &&
+    normalizedMethod === 'POST'
+  ) {
+    const data = body as CreateHandoverRequest
 
-      handovers.push(newHandover)
-
-      return newHandover as T
+    const newHandover: Handover = {
+      id: `HO-${Date.now()}`,
+      admissionId: data.admissionId,
+      admissionReference: '',
+      outgoingStaffId: 1,
+      outgoingStaffName: 'Staff Member 1',
+      incomingStaffId: data.incomingStaffId ?? null,
+      incomingStaffName: null,
+      shiftType: data.shiftType,
+      transcript: data.transcript,
+      status: 'DRAFT',
+      createdAt: new Date().toISOString(),
+      submittedAt: null,
+      acknowledgedAt: null,
     }
 
-    return handovers as T
+    handovers.push(newHandover)
+    return newHandover as T
   }
 
-  if (endpoint.startsWith('/api/handovers/')) {
-    const handoverId = endpoint.split('/').pop()
+  if (endpoint.startsWith('/api/v1/handovers/admission/')) {
+    const admissionId = decodeURIComponent(
+      endpoint.split('/').pop() || ''
+    )
+
+    return handovers.filter(
+      (item) => item.admissionId === admissionId
+    ) as T
+  }
+
+  if (endpoint.startsWith('/api/v1/handovers/')) {
+    const parts = endpoint.split('/')
+    const handoverId = parts[4]
+    const action = parts[5]
 
     const handover = handovers.find(
       (item) => item.id === handoverId
     )
 
-    if (!handover) {
-      throw new Error('Handover not found.')
+    if (!handover) throw new Error('Handover not found.')
+
+    if (normalizedMethod === 'PATCH' && action === 'submit') {
+      handover.status = 'SUBMITTED'
+      handover.submittedAt = new Date().toISOString()
+      return handover as T
+    }
+
+    if (normalizedMethod === 'PATCH' && action === 'acknowledge') {
+      handover.status = 'ACKNOWLEDGED'
+      handover.acknowledgedAt = new Date().toISOString()
+      return handover as T
     }
 
     return handover as T
   }
 
   // INSTRUCTIONS
-  if (endpoint === '/api/instructions') {
-    return instructions as T
+  if (
+    endpoint === '/api/v1/instructions' &&
+    normalizedMethod === 'POST'
+  ) {
+    const data = body as CreateInstructionRequest
+
+    const instruction: Instruction = {
+      id: `INS-${Date.now()}`,
+      handoverId: data.handoverId,
+      description: data.description,
+      sourceText: data.sourceText ?? '',
+      priority: data.priority ?? 'MEDIUM',
+      status: 'PENDING',
+      assignedToStaffId: null,
+      assignedToStaffName: null,
+      verifiedByStaffId: null,
+      verifiedByStaffName: null,
+      verifiedAt: null,
+      acknowledgedAt: null,
+      completedAt: null,
+      createdAt: new Date().toISOString(),
+    }
+
+    instructions.push(instruction)
+    return instruction as T
   }
 
-  if (endpoint.startsWith('/api/instructions/')) {
-    const instructionId = endpoint.split('/').pop()
-
-    const index = instructions.findIndex(
-      (item) => item.id === instructionId
+  if (endpoint.startsWith('/api/v1/instructions/handover/')) {
+    const handoverId = decodeURIComponent(
+      endpoint.split('/').pop() || ''
     )
 
-    if (index === -1) {
-      throw new Error('Instruction not found.')
-    }
-
-    if (normalizedMethod === 'PATCH') {
-      instructions[index] = {
-        ...instructions[index],
-        ...(body as Partial<Instruction>),
-      }
-
-      return instructions[index] as T
-    }
-
-    return instructions[index] as T
+    return instructions.filter(
+      (item) => item.handoverId === handoverId
+    ) as T
   }
 
-  // TASKS
-  if (endpoint === '/api/tasks') {
-    return tasks as T
-  }
-
-  if (endpoint.startsWith('/api/tasks/')) {
-    const taskId = endpoint.split('/').pop()
-
-    const index = tasks.findIndex(
-      (item) => item.id === taskId
-    )
-
-    if (index === -1) {
-      throw new Error('Task not found.')
-    }
-
-    if (normalizedMethod === 'PATCH') {
-      tasks[index] = {
-        ...tasks[index],
-        ...(body as Partial<Task>),
-      }
-
-      return tasks[index] as T
-    }
-
-    return tasks[index] as T
-  }
-
-  // AUDIT LOGS
-  if (endpoint === '/api/audit-logs') {
-    return auditLogs as T
-  }
+  // LEGACY UI MOCK DATA
+  if (endpoint === '/api/tasks') return tasks as T
+  if (endpoint === '/api/audit-logs') return auditLogs as T
 
   throw new Error(`Mock endpoint not found: ${endpoint}`)
 }

@@ -10,6 +10,8 @@ export interface ApiResponse<T> {
   data: T
 }
 
+// AUTHENTICATION
+
 export interface StaffUser {
   id: string
   name: string
@@ -23,34 +25,82 @@ export interface LoginRequest {
 }
 
 export interface LoginResponse {
-  token: string
-  user: StaffUser
+  accessToken: string
+  tokenType: string
+  staffId: number
+  employeeId: string
+  fullName: string
+  email: string
+  role: string
 }
+
+// PATIENTS
 
 export interface Patient {
   id: string
-  name: string
-  patientId: string
-  ward: string
-  bed: string
-  admissionStatus: string
+  patientReference: string
+  fullName: string
+  age: number
+  gender: string
+  bloodGroup: string
+  allergies: string
+  medicalConditions: string
+  createdAt: string
+}
+
+// HANDOVERS
+
+export interface CreateHandoverRequest {
+  admissionId: string
+  incomingStaffId?: number
+  shiftType: string
+  transcript: string
 }
 
 export interface Handover {
   id: string
-  patientId: string
-  staffId: string
+  admissionId: string
+  admissionReference: string
+  outgoingStaffId: number
+  outgoingStaffName: string
+  incomingStaffId: number | null
+  incomingStaffName: string | null
+  shiftType: string
+  transcript: string
   status: string
   createdAt: string
+  submittedAt: string | null
+  acknowledgedAt: string | null
+}
+
+// INSTRUCTIONS
+
+export interface CreateInstructionRequest {
+  handoverId: string
+  description: string
+  sourceText?: string
+  priority?: string
 }
 
 export interface Instruction {
   id: string
-  patientId: string
+  handoverId: string
   description: string
+  sourceText: string
+  priority: string
   status: string
-  assignedTo?: string
+  assignedToStaffId: number | null
+  assignedToStaffName: string | null
+  verifiedByStaffId: number | null
+  verifiedByStaffName: string | null
+  verifiedAt: string | null
+  acknowledgedAt: string | null
+  completedAt: string | null
+  createdAt: string
 }
+
+// LEGACY UI TYPES
+// Keep these until their respective backend APIs are implemented.
 
 export interface Task {
   id: string
