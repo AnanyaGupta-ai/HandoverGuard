@@ -44,6 +44,9 @@ public class Handover {
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
+    @Column(name = "audio_file_name")
+    private String audioFileName;
+
     private LocalDateTime submittedAt;
 
     private LocalDateTime acknowledgedAt;
