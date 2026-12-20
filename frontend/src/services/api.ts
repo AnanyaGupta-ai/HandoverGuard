@@ -16,20 +16,13 @@ export async function apiRequest<T>(
   endpoint: string,
   options: ApiRequestOptions = {}
 ): Promise<T> {
-
   const method = options.method || 'GET'
 
-  // Use simulated responses during frontend development
   if (USE_MOCK_API) {
-    return mockApiRequest<T>(
-      endpoint,
-      method,
-      options.body
-    )
+    return mockApiRequest<T>(endpoint, method, options.body)
   }
 
   const { body, headers, ...requestOptions } = options
-
   const requestHeaders = new Headers(headers)
 
   const token = getAuthToken()
@@ -47,24 +40,20 @@ export async function apiRequest<T>(
 
   let response: Response
 
-  // Handle network and server connection errors
   try {
-    response = await fetch(
-      `${API_BASE_URL}${endpoint}`,
-      {
-        ...requestOptions,
-        headers: requestHeaders,
-        body:
-          body === undefined
-            ? undefined
-            : isFormData
-              ? (body as FormData)
-              : JSON.stringify(body),
-      }
-    )
+    response = await fetch(`${API_BASE_URL}${endpoint}`, {
+      ...requestOptions,
+      headers: requestHeaders,
+      body:
+        body === undefined
+          ? undefined
+          : isFormData
+            ? (body as FormData)
+            : JSON.stringify(body),
+    })
   } catch {
     throw new Error(
-      'Unable to connect to the server. Please check your connection and try again.'
+      'Unable to connect to the server. Please check your connection.'
     )
   }
 
@@ -73,7 +62,6 @@ export async function apiRequest<T>(
   }
 
   const responseText = await response.text()
-
   let responseData: unknown = null
 
   if (responseText) {

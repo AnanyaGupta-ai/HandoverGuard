@@ -6,78 +6,118 @@ import type {
   LoginResponse,
   Patient,
   Handover,
+  CreateHandoverRequest,
   Instruction,
+  CreateInstructionRequest,
   Task,
   AuditLog,
 } from '../types/api'
 
+import { clearAuthSession } from './authService'
+
 // AUTHENTICATION
 
 export const loginUser = (credentials: LoginRequest) =>
-  apiRequest<LoginResponse>('/api/auth/login', {
+  apiRequest<LoginResponse>('/api/v1/auth/login', {
     method: 'POST',
     body: credentials,
   })
 
-export const logoutUser = () =>
-  apiRequest<void>('/api/auth/logout', {
-    method: 'POST',
-  })
+export const logoutUser = () => {
+  clearAuthSession()
+  return Promise.resolve()
+}
 
 // PATIENTS
 
 export const getPatients = () =>
-  apiRequest<Patient[]>('/api/patients')
+  apiRequest<Patient[]>('/api/v1/patients')
 
 export const getPatientById = (patientId: string) =>
-  apiRequest<Patient>(`/api/patients/${encodeURIComponent(patientId)}`)
+  apiRequest<Patient>(
+    `/api/v1/patients/${encodeURIComponent(patientId)}`
+  )
 
 // HANDOVERS
 
-export const getHandovers = () =>
-  apiRequest<Handover[]>('/api/handovers')
-
-export const getHandoverById = (handoverId: string) =>
-  apiRequest<Handover>(`/api/handovers/${encodeURIComponent(handoverId)}`)
-
-export const createHandover = (handoverData: Partial<Handover>) =>
-  apiRequest<Handover>('/api/handovers', {
+export const createHandover = (
+  handoverData: CreateHandoverRequest
+) =>
+  apiRequest<Handover>('/api/v1/handovers', {
     method: 'POST',
     body: handoverData,
   })
 
-// INSTRUCTIONS
+export const getHandoverById = (handoverId: string) =>
+  apiRequest<Handover>(
+    `/api/v1/handovers/${encodeURIComponent(handoverId)}`
+  )
 
-export const getInstructions = () =>
-  apiRequest<Instruction[]>('/api/instructions')
+export const getHandoversByAdmission = (admissionId: string) =>
+  apiRequest<Handover[]>(
+    `/api/v1/handovers/admission/${encodeURIComponent(admissionId)}`
+  )
 
-export const updateInstruction = (
-  instructionId: string,
-  instructionData: Partial<Instruction>
-) =>
-  apiRequest<Instruction>(
-    `/api/instructions/${encodeURIComponent(instructionId)}`,
+export const submitHandover = (handoverId: string) =>
+  apiRequest<Handover>(
+    `/api/v1/handovers/${encodeURIComponent(handoverId)}/submit`,
     {
       method: 'PATCH',
-      body: instructionData,
     }
   )
 
-// TASKS
+export const acknowledgeHandover = (handoverId: string) =>
+  apiRequest<Handover>(
+    `/api/v1/handovers/${encodeURIComponent(handoverId)}/acknowledge`,
+    {
+      method: 'PATCH',
+    }
+  )
 
-export const getTasks = () =>
-  apiRequest<Task[]>('/api/tasks')
+// INSTRUCTIONS
 
-export const updateTask = (
-  taskId: string,
-  taskData: Partial<Task>
+export const createInstruction = (
+  instructionData: CreateInstructionRequest
 ) =>
-  apiRequest<Task>(`/api/tasks/${encodeURIComponent(taskId)}`, {
-    method: 'PATCH',
-    body: taskData,
+  apiRequest<Instruction>('/api/v1/instructions', {
+    method: 'POST',
+    body: instructionData,
   })
 
-// AUDIT LOGS
+export const getInstructionsByHandover = (handoverId: string) =>
+  apiRequest<Instruction[]>(
+    `/api/v1/instructions/handover/${encodeURIComponent(handoverId)}`
+  )
 
-export const getAuditLogs = () =>
-  apiRequest<AuditLog[]>('/api/audit-logs')
+// LEGACY FUNCTIONS
+// These endpoints are not currently implemented in the backend.
+// They are retained temporarily to avoid breaking existing UI imports.
+
+const unsupportedEndpoint = (name: string): Promise<never> =>
+  Promise.reject(
+    new Error(`${name} API is not implemented in the backend yet.`)
+  )
+
+export const getHandovers = (): Promise<Handover[]> =>
+  unsupportedEndpoint('Get all handovers')
+
+export const getInstructions = (): Promise<Instruction[]> =>
+  unsupportedEndpoint('Get all instructions')
+
+export const updateInstruction = (
+  _instructionId: string,
+  _instructionData: Partial<Instruction>
+): Promise<Instruction> =>
+  unsupportedEndpoint('Update instruction')
+
+export const getTasks = (): Promise<Task[]> =>
+  unsupportedEndpoint('Get tasks')
+
+export const updateTask = (
+  _taskId: string,
+  _taskData: Partial<Task>
+): Promise<Task> =>
+  unsupportedEndpoint('Update task')
+
+export const getAuditLogs = (): Promise<AuditLog[]> =>
+  unsupportedEndpoint('Get audit logs')
