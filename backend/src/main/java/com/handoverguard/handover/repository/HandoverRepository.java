@@ -9,12 +9,16 @@ import java.util.UUID;
 
 public interface HandoverRepository extends JpaRepository<Handover, UUID> {
 
+    // Find all handovers associated with an admission
     List<Handover> findByAdmission_Id(UUID admissionId);
 
-    List<Handover> findByOutgoingStaff_Id(UUID staffId);
+    // Find handovers created by outgoing staff
+    List<Handover> findByOutgoingStaff_Id(Long staffId);
 
-    List<Handover> findByIncomingStaff_Id(UUID staffId);
+    // Find handovers assigned to incoming staff
+    List<Handover> findByIncomingStaff_Id(Long staffId);
 
+    // Find handovers by admission and status
     List<Handover> findByAdmission_IdAndStatus(
             UUID admissionId,
             String status
