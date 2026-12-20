@@ -1,0 +1,405 @@
+
+.recorder-page {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.recorder-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.recorder-eyebrow {
+  color: #299b91;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.recorder-heading h2 {
+  margin: 7px 0;
+  color: #203d55;
+  font-size: 23px;
+}
+
+.recorder-heading p,
+.recorder-card-heading p {
+  color: #8796a2;
+  font-size: 12px;
+  margin: 0;
+}
+
+.recorder-secure-label {
+  background: #eaf8f4;
+  color: #218b7d;
+  padding: 10px 14px;
+  border-radius: 25px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.recorder-secure-label span,
+.recording-status span {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #36b69b;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+
+.recorder-notice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 13px 15px;
+  background: #fff9e9;
+  border: 1px solid #f1e4bd;
+  border-radius: 9px;
+  color: #816b35;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.recorder-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(250px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.recorder-card {
+  background: #fff;
+  border: 1px solid #e5ebef;
+  border-radius: 12px;
+  padding: 22px;
+  min-width: 0;
+}
+
+.recorder-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.recorder-card-heading h3 {
+  color: #29465d;
+  font-size: 15px;
+  margin: 0 0 7px;
+}
+
+.recorder-mic-icon,
+.patient-info-icon,
+.transcript-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  background: #eaf7f4;
+  color: #258e83;
+  border-radius: 10px;
+  font-size: 19px;
+}
+
+.recording-visual {
+  margin-top: 25px;
+  min-height: 260px;
+  border: 1px solid #e7eef0;
+  border-radius: 10px;
+  background: #f6fafb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.recording-circle {
+  width: 76px;
+  height: 76px;
+  background: #e3f3f0;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.recording-circle.active {
+  outline: 5px solid rgba(41, 155, 145, 0.13);
+}
+
+.recording-visual h3 {
+  color: #29465d;
+  font-size: 15px;
+  margin: 5px 0;
+}
+
+.recording-visual p {
+  color: #929faa;
+  font-size: 11px;
+  margin: 5px 0 15px;
+}
+
+.recording-timer {
+  color: #203d55;
+  font-size: 30px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.recording-status {
+  margin-top: 12px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #edf1f4;
+  color: #71818d;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.recording-status.recording {
+  background: #e5f7ef;
+  color: #248a69;
+}
+
+.recording-status.paused {
+  background: #fff4df;
+  color: #a87a2c;
+}
+
+.recording-status.completed {
+  background: #eaf0fb;
+  color: #5576a5;
+}
+
+.recording-controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.recording-controls button {
+  flex: 1;
+  min-height: 44px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.record-button {
+  background: #208d87;
+  color: #fff;
+}
+
+.record-button:hover {
+  background: #187a75;
+}
+
+.pause-button {
+  background: #fff3df;
+  color: #9a7028;
+}
+
+.stop-button {
+  background: #bd5b57;
+  color: #fff;
+}
+
+.recorder-bottom-note {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+  color: #8997a1;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.patient-info-card label {
+  display: block;
+  margin-top: 25px;
+  margin-bottom: 8px;
+  color: #526a7c;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.patient-info-card select {
+  width: 100%;
+  height: 43px;
+  border: 1px solid #dce5eb;
+  border-radius: 8px;
+  padding: 0 12px;
+  color: #29465d;
+  background: #fff;
+  outline: none;
+  font-size: 12px;
+}
+
+.patient-info-card select:focus {
+  border-color: #299b91;
+  box-shadow: 0 0 0 3px rgba(41, 155, 145, 0.1);
+}
+
+.patient-info-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 15px;
+}
+
+.patient-info-details div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf1f3;
+}
+
+.patient-info-details span {
+  color: #8997a1;
+  font-size: 11px;
+}
+
+.patient-info-details strong {
+  color: #29465d;
+  font-size: 11px;
+  text-align: right;
+}
+
+.patient-info-details .patient-session-status {
+  color: #238f80;
+}
+
+.patient-demo-note {
+  background: #f0f8f6;
+  padding: 12px;
+  margin-top: 18px;
+  color: #438d83;
+  font-size: 10px;
+  border-radius: 7px;
+  text-align: center;
+}
+
+.transcript-preview {
+  width: 100%;
+}
+
+.transcript-empty {
+  min-height: 175px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  background: #f8fafb;
+  border: 1px dashed #dce6e9;
+  border-radius: 9px;
+  margin-top: 18px;
+}
+
+.transcript-empty div {
+  color: #399b91;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.transcript-empty strong {
+  color: #38546a;
+  font-size: 13px;
+}
+
+.transcript-empty p {
+  color: #929faa;
+  font-size: 11px;
+  line-height: 1.6;
+  max-width: 380px;
+}
+
+@media (max-width: 850px) {
+  .recorder-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .recorder-page {
+    gap: 16px;
+  }
+
+  .recorder-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .recorder-heading h2 {
+    font-size: 20px;
+  }
+
+  .recorder-card {
+    padding: 16px;
+  }
+
+  .recording-visual {
+    min-height: 230px;
+  }
+
+  .recording-controls {
+    flex-direction: column;
+  }
+
+  .recording-controls button {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .patient-info-details div {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .recorder-card {
+    padding: 13px;
+  }
+
+  .recorder-notice {
+    font-size: 11px;
+  }
+
+  .recording-timer {
+    font-size: 26px;
+  }
+}
+
+.transcript-flow-heading {
+  margin-bottom: 22px;
+}
+
+.transcript-flow-heading .record-button {
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .transcript-flow-heading {
+    flex-direction: column;
+  }
+
+  .transcript-flow-heading .record-button {
+    width: 100%;
+  }
+}
