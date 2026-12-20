@@ -1,0 +1,268 @@
+
+.transcript-page {
+  width: 100%;
+  color: #172b4d;
+}
+
+.transcript-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.transcript-eyebrow {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.transcript-header h1 {
+  font-size: 27px;
+  margin: 8px 0;
+}
+
+.transcript-header p {
+  color: #718096;
+  font-size: 14px;
+  margin: 0;
+}
+
+.review-badge {
+  background: #fff4dc;
+  color: #a66b00;
+  padding: 9px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.review-badge.approved {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.transcript-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.transcript-info-card {
+  background: white;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.transcript-info-card span {
+  display: block;
+  color: #718096;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.transcript-info-card strong {
+  font-size: 16px;
+}
+
+.transcript-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  padding: 14px 16px;
+  border-radius: 10px;
+  margin-bottom: 22px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.transcript-notice p {
+  margin: 0;
+}
+
+.transcript-panel {
+  background: white;
+  border: 1px solid #e8edf4;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.transcript-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.transcript-panel-header h2 {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+
+.transcript-panel-header p {
+  color: #718096;
+  font-size: 13px;
+  margin: 0;
+}
+
+.editable-label {
+  color: #2563eb;
+  background: #eff6ff;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.transcript-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.transcript-line {
+  border: 1px solid #e8edf4;
+  border-radius: 11px;
+  padding: 16px;
+}
+
+.speaker-details {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.speaker-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1d4ed8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.speaker-avatar.second {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.speaker-details strong {
+  display: block;
+  font-size: 13px;
+}
+
+.speaker-details span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.transcript-line textarea {
+  width: 100%;
+  min-height: 75px;
+  resize: vertical;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  color: #334155;
+  background: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.transcript-line textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.transcript-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.transcript-actions button {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.save-transcript-btn {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.approve-transcript-btn {
+  background: #176b57;
+  color: white;
+}
+
+.transcript-actions button:hover {
+  opacity: 0.88;
+}
+
+.transcript-success {
+  color: #15803d;
+  font-size: 13px;
+  text-align: right;
+  margin: 15px 0 0;
+}
+
+@media (max-width: 700px) {
+  .transcript-info-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .transcript-header {
+    flex-direction: column;
+  }
+
+  .transcript-panel {
+    padding: 16px;
+  }
+
+  .transcript-panel-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .transcript-actions {
+    flex-direction: column;
+  }
+
+  .transcript-actions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .transcript-header h1 {
+    font-size: 23px;
+  }
+
+  .transcript-line {
+    padding: 11px;
+  }
+}

@@ -1,0 +1,395 @@
+
+.audit-page {
+  width: 100%;
+  color: #28455d;
+}
+
+.audit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.audit-header h2 {
+  margin: 0 0 7px;
+  font-size: 24px;
+  color: #18344b;
+}
+
+.audit-header p,
+.audit-toolbar p {
+  margin: 0;
+  color: #8293a1;
+  font-size: 13px;
+}
+
+.audit-demo-badge {
+  background: #fff4df;
+  color: #a56b16;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.audit-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.audit-summary-card {
+  background: #fff;
+  border: 1px solid #e8eef2;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.audit-summary-card span {
+  color: #8293a1;
+  font-size: 13px;
+}
+
+.audit-summary-card h3 {
+  margin: 12px 0 0;
+  font-size: 27px;
+  color: #18344b;
+}
+
+.audit-content {
+  background: #fff;
+  border: 1px solid #e8eef2;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.audit-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.audit-toolbar h3 {
+  margin: 0 0 7px;
+  color: #18344b;
+  font-size: 17px;
+}
+
+.audit-filters {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+}
+
+.audit-filters input,
+.audit-filters select {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid #dce5eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #28455d;
+  outline: none;
+  font-size: 12px;
+  box-sizing: border-box;
+}
+
+.audit-filters input {
+  width: 230px;
+}
+
+.audit-filters input:focus,
+.audit-filters select:focus {
+  border-color: #4a90bd;
+}
+
+.audit-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.audit-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.audit-table th {
+  background: #f5f8fa;
+  color: #8293a1;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 14px 12px;
+}
+
+.audit-table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #eef2f5;
+  color: #587084;
+  font-size: 12px;
+}
+
+.audit-action {
+  color: #28455d !important;
+  font-weight: 600;
+}
+
+.audit-category {
+  display: inline-block;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.audit-category.patient {
+  background: #eaf5ff;
+  color: #397db9;
+}
+
+.audit-category.handover {
+  background: #f0eefe;
+  color: #7163b6;
+}
+
+.audit-category.task {
+  background: #e8f6ef;
+  color: #29966d;
+}
+
+.audit-category.authentication {
+  background: #fff4df;
+  color: #a56b16;
+}
+
+.audit-empty {
+  text-align: center;
+  padding: 30px !important;
+  color: #8293a1 !important;
+}
+
+.audit-mobile-list {
+  display: none;
+}
+
+.audit-notice {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f0f6fb;
+  border-radius: 9px;
+  color: #58748b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 1050px) {
+  .audit-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .audit-filters {
+    width: 100%;
+  }
+
+  .audit-filters input {
+    flex: 1;
+    width: auto;
+  }
+}
+
+@media (max-width: 850px) {
+  .audit-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .audit-header {
+    align-items: flex-start;
+  }
+
+  .audit-header h2 {
+    font-size: 21px;
+  }
+
+  .audit-content {
+    padding: 15px;
+  }
+
+  .audit-filters {
+    flex-direction: column;
+  }
+
+  .audit-filters input,
+  .audit-filters select {
+    width: 100%;
+  }
+
+  .audit-table-wrapper {
+    display: none;
+  }
+
+  .audit-mobile-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .audit-mobile-card {
+    border: 1px solid #e8eef2;
+    border-radius: 9px;
+    padding: 14px;
+  }
+
+  .audit-mobile-top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .audit-mobile-top strong {
+    color: #28455d;
+    font-size: 13px;
+  }
+
+  .audit-mobile-card p {
+    margin: 10px 0 0;
+    color: #8293a1;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .audit-summary {
+    gap: 10px;
+  }
+
+  .audit-summary-card {
+    padding: 14px;
+  }
+
+  .audit-summary-card h3 {
+    font-size: 23px;
+  }
+}
+
+/* Additional Audit Dashboard Styles */
+
+.audit-result-count {
+  color: #718397;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 16px 0;
+}
+
+.audit-table {
+  min-width: 1050px;
+}
+
+.audit-table th,
+.audit-table td {
+  vertical-align: middle;
+}
+
+.audit-table td small {
+  display: block;
+  color: #8191a2;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.audit-table td strong {
+  font-weight: 700;
+}
+
+.audit-status-change {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.audit-status-change span:first-child {
+  color: #8795a4;
+}
+
+.audit-status-change strong {
+  color: #147d83;
+}
+
+.audit-status-arrow {
+  color: #9aa8b5;
+}
+
+.audit-category.emergency-access {
+  background: #fff0e9;
+  color: #c45c31;
+}
+
+.audit-category.authentication {
+  background: #eaf0ff;
+  color: #4968a8;
+}
+
+.audit-mobile-status {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  margin: 10px 0;
+  background: #f2f7f9;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.audit-mobile-status span {
+  color: #147d83;
+  font-weight: 700;
+}
+
+.audit-mobile-card p {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .audit-table-wrapper {
+    display: none;
+  }
+
+  .audit-mobile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .audit-mobile-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .audit-mobile-top {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .audit-filters {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .audit-filters input,
+  .audit-filters select {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

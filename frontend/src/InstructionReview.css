@@ -1,0 +1,379 @@
+
+.instruction-page {
+  width: 100%;
+  color: #172b4d;
+}
+
+.instruction-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.instruction-eyebrow {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.instruction-header h1 {
+  font-size: 27px;
+  margin: 8px 0;
+}
+
+.instruction-header p {
+  color: #718096;
+  font-size: 14px;
+  margin: 0;
+}
+
+.instruction-demo-badge {
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 9px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.instruction-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  color: #1e40af;
+  margin-bottom: 22px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.instruction-notice p {
+  margin: 0;
+}
+
+.instruction-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.instruction-stat-card {
+  background: white;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.instruction-stat-card span {
+  display: block;
+  color: #718096;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.instruction-stat-card strong {
+  font-size: 25px;
+}
+
+.pending-stat strong {
+  color: #d97706;
+}
+
+.approved-stat strong {
+  color: #15803d;
+}
+
+.rejected-stat strong {
+  color: #dc2626;
+}
+
+.instruction-panel {
+  background: white;
+  border: 1px solid #e8edf4;
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.instruction-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.instruction-panel-heading h2 {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+
+.instruction-panel-heading p {
+  color: #718096;
+  font-size: 13px;
+  margin: 0;
+}
+
+.instruction-count {
+  background: #f1f5f9;
+  color: #475569;
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.instruction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.instruction-card {
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.instruction-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.instruction-number {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.instruction-status {
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.instruction-status.pending {
+  background: #fff4dc;
+  color: #a66b00;
+}
+
+.instruction-status.approved {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.instruction-status.rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.instruction-category {
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.instruction-text {
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 18px;
+}
+
+.instruction-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 35px;
+  padding-top: 14px;
+  border-top: 1px solid #edf0f5;
+}
+
+.instruction-meta span {
+  display: block;
+  color: #94a3b8;
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.instruction-meta strong {
+  font-size: 13px;
+}
+
+.priority-high {
+  color: #dc2626;
+}
+
+.priority-medium {
+  color: #d97706;
+}
+
+.priority-low {
+  color: #15803d;
+}
+
+.instruction-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #edf0f5;
+}
+
+.instruction-actions button,
+.instruction-edit-actions button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.instruction-edit-btn {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.instruction-reject-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.instruction-approve-btn {
+  background: #176b57;
+  color: white;
+}
+
+.instruction-edit-area textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #334155;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.instruction-edit-area textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.instruction-edit-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.instruction-save-btn {
+  background: #176b57;
+  color: white;
+}
+
+.instruction-cancel-btn {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.instruction-actions button:hover,
+.instruction-edit-actions button:hover {
+  opacity: 0.85;
+}
+
+.instruction-edit-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.instruction-completed-note {
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid #edf0f5;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.instruction-all-reviewed {
+  margin-top: 20px;
+  padding: 14px;
+  background: #f0fdf4;
+  color: #15803d;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.instruction-footer-note {
+  display: flex;
+  gap: 10px;
+  color: #718096;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 18px;
+}
+
+@media (max-width: 850px) {
+  .instruction-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .instruction-header {
+    flex-direction: column;
+  }
+
+  .instruction-header h1 {
+    font-size: 23px;
+  }
+
+  .instruction-panel {
+    padding: 15px;
+  }
+
+  .instruction-panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .instruction-meta {
+    gap: 20px;
+  }
+
+  .instruction-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .instruction-actions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .instruction-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .instruction-card {
+    padding: 13px;
+  }
+}
